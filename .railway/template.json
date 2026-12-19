@@ -1,0 +1,12 @@
+{
+  "name": "Beeper Server (Private)",
+  "description": "Headless Beeper on Railway: all your chats over one private API and MCP.",
+  "category": "AI/ML",
+  "overview": ".railway/overview.md",
+  "code": "beeper-server-private",
+  "image": "https://raw.githubusercontent.com/lludol/beeper-server-railway/main/assets/icon.png",
+  "url": "https://railway.com/deploy/beeper-server-private",
+  "serviceIcons": {
+    "beeper": "https://raw.githubusercontent.com/lludol/beeper-server-railway/main/assets/services/beeper.png"
+  }
+}

@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Railway CLI local state
+.railway/*
+!.railway/railway.ts
+!.railway/template.json
+!.railway/overview.md
+
+# Local test logs (scripts/test-local.sh)
+.test-artifacts/
+
+# Node (Railway IaC SDK)
+node_modules/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp

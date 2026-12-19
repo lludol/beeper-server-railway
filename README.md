@@ -191,6 +191,8 @@ The **beeper** volume is backed up **daily**. Check **beeper → Backups** shows
 
 **The deploy fails its healthcheck:** open the logs; Beeper Server prints why it couldn't start. A redeploy fixes a failed download.
 
+**Build says "No start command detected" (Railpack):** you pointed an existing service at this repo instead of deploying the template, so it builds the repo root. In the service's **Settings**, set **Root Directory** to `/beeper` (the Dockerfile is then picked up), **Healthcheck Path** to `/v1/info`, and add the variable `PORT=23373`. Then deploy the latest commit: a plain **Redeploy** reuses the old settings.
+
 ## License
 
 [MIT](https://github.com/lludol/beeper-server-railway/blob/main/LICENSE). `beeper/Dockerfile` is adapted from [aorizondo/beeper-server-docker](https://github.com/aorizondo/beeper-server-docker) (MIT). Beeper Server, the Beeper CLI and the Beeper logo in `assets/services/` belong to Beeper; this repository ships only the recipe that downloads them. Not affiliated with Beeper.

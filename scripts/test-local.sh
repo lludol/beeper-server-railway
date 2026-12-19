@@ -108,7 +108,8 @@ done
 pass "helpers installed (beeper-login, beeper-token, beeper-cli)"
 
 if docker exec "$NAME" beeper-token >/dev/null 2>&1; then fail "beeper-token printed something before sign-in"; fi
-docker exec "$NAME" beeper-token 2>&1 | grep -q 'beeper-login' && pass "beeper-token points to beeper-login before sign-in" || fail "beeper-token message"
+tok_msg="$(docker exec "$NAME" beeper-token 2>&1 || true)"
+grep -q 'beeper-login' <<<"$tok_msg" && pass "beeper-token points to beeper-login before sign-in" || fail "beeper-token message: $tok_msg"
 
 set +e
 usage="$(docker exec "$NAME" beeper-login 2>&1)"; rc=$?

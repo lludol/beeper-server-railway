@@ -96,7 +96,7 @@ until docker logs "$NAME" 2>&1 | grep -q 'ACTION NEEDED'; do
 done
 docker logs "$NAME" 2>&1 | grep -q 'beeper-login you@example.com' && pass "logs tell the user to run beeper-login" || fail "logs miss the beeper-login hint"
 
-root_procs="$(docker top "$NAME" -eo uid,comm | awk 'NR>1 && $1==0 && $2!="tini" {print $2}')"
+root_procs="$(docker top "$NAME" -eo pid,uid,comm | awk 'NR>1 && $2==0 && $3!="tini" {print $3}')"
 [ -z "$root_procs" ] && pass "nothing but tini runs as root" || fail "processes running as root: $root_procs"
 
 owner="$(docker exec "$NAME" stat -c %u /data)"

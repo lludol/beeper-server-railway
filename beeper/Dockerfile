@@ -11,8 +11,8 @@
 # it daily):
 #   Beeper Server: https://api.beeper.com/desktop/update-feed.json?bundleID=com.automattic.beeper.server&platform=linux&channel=stable&arch=x64
 #   Beeper CLI:    https://github.com/beeper/cli/releases (asset digest)
-ARG BEEPER_VERSION=4.3.446
-ARG BEEPER_SHA512=caFE3WlK40mWzJtKMn9kZSjJ6YuhPd5XG2BKg6B/1yROQId03O5/jaAkcyze2v5Qjce937m8rHixEYSYllwjcA==
+ARG BEEPER_VERSION=4.3.448
+ARG BEEPER_SHA512=01avBLAa/kcQX1AqypIhY5BqEpfZjuWY4TS52y1Di3ghD7IsshUJYVcKuGZa2N7tVpPQxUbfJYVPtXkaCQvFhg==
 ARG BEEPER_CLI_VERSION=0.6.6
 ARG BEEPER_CLI_SHA256=20d1620708fe8a8da452c37f3cc6a5274c790138a78e7c4ee74ad41a59d9c9ff
 
